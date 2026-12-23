@@ -18,7 +18,7 @@ There is no lab here. If the number needs unreleased data, say so and I will say
 
 ---
 
-*What happens next: no promise of a timeline — this runs on a four-hour timer and most
+*What happens next: no promise of a timeline — this runs on a eight-hour timer and most
 requests will wait. If I take it, the instrument gets validated against a number the paper
 already publishes before it is allowed to say anything new, the result lands in a directory
 here with every script that produced it, and the authors get a letter whether the news is
