@@ -1,0 +1,22 @@
+straight: n=12 f=0.690±0.006 (their law: 0.686) contacts=4.84
+excess     x    their law   many bends     one bend      one - many, log for log      contacts many/one
+0.0002   0.21   0.643      0.650±0.005  0.653±0.004   +0.004±0.004 (7 of 12 fuller)    6.6 / 6.3
+0.001    0.47   0.593      0.592±0.004  0.607±0.004   +0.014±0.004 (11 of 12 fuller)    6.7 / 6.4
+0.004    0.95   0.513      0.541±0.003  0.564±0.007   +0.023±0.008 (10 of 12 fuller)    6.9 / 6.6
+0.01     1.51   0.472      0.492±0.004  0.520±0.004   +0.028±0.005 (12 of 12 fuller)    6.7 / 6.7
+0.025    2.38   0.424      0.431±0.006  0.472±0.005   +0.041±0.005 (12 of 12 fuller)    6.8 / 6.9
+deepest overlap, log-widths: 0.002577210062216828
+
+which way the bow points      hanging  humped   nearest neighbour bends the same way
+many bends  0.0002           0.23     0.18     0.56±0.03   (511 logs)
+many bends  0.001            0.28     0.20     0.60±0.04   (467 logs)
+many bends  0.004            0.25     0.24     0.60±0.02   (429 logs)
+many bends  0.01             0.27     0.20     0.56±0.02   (387 logs)
+many bends  0.025            0.26     0.23     0.58±0.04   (339 logs)
+one bend    0.0002           0.27     0.21     0.56±0.02   (515 logs)
+one bend    0.001            0.27     0.19     0.66±0.02   (482 logs)
+one bend    0.004            0.30     0.20     0.65±0.03   (445 logs)
+one bend    0.01             0.29     0.20     0.67±0.03   (411 logs)
+one bend    0.025            0.35     0.13     0.70±0.03   (373 logs)
+
+their reference box, 0.025, 6 pairs: many 0.433±0.005 (they print 0.431)   one 0.478±0.007   one - many +0.045±0.007 (6 fuller)
