@@ -1,3 +1,35 @@
 96 cells, 8249 placements
   0/31497 partitions 26198 forms 14407 solved 2014 table 0% 4s
   1575/31497 partitions 116192041 forms 3013299 solved 247373 table 25% 455s
+  3150/31497 partitions 237606231 forms 3259095 solved 257784 table 26% 681s
+  4725/31497 partitions 349658884 forms 3346017 solved 261284 table 27% 853s
+  6300/31497 partitions 460326736 forms 3377079 solved 262652 table 27% 1067s
+  7875/31497 partitions 564046493 forms 3396651 solved 263779 table 27% 1188s
+  9450/31497 partitions 681928636 forms 3405608 solved 264296 table 27% 1344s
+  11025/31497 partitions 795619984 forms 3412912 solved 264725 table 27% 1506s
+  12600/31497 partitions 919024671 forms 3417961 solved 265043 table 27% 1667s
+  14175/31497 partitions 1034253872 forms 3420604 solved 265274 table 27% 1807s
+  15750/31497 partitions 1162422194 forms 3422574 solved 265430 table 27% 1934s
+  17325/31497 partitions 1283863732 forms 3424230 solved 265586 table 27% 2065s
+  18900/31497 partitions 1404037228 forms 3424972 solved 265657 table 27% 2192s
+  20475/31497 partitions 1533776119 forms 3425465 solved 265702 table 27% 2305s
+  22050/31497 partitions 1649598996 forms 3425785 solved 265740 table 27% 2410s
+  23625/31497 partitions 1758976744 forms 3426005 solved 265772 table 27% 2527s
+  25200/31497 partitions 1863385019 forms 3426172 solved 265801 table 27% 2639s
+  26775/31497 partitions 1975241752 forms 3426292 solved 265812 table 27% 2761s
+  28350/31497 partitions 2093776592 forms 3426387 solved 265823 table 27% 2866s
+  29925/31497 partitions 2220082899 forms 3426440 solved 265827 table 27% 2978s
+COMPLETE n=4 r=8 partitions=2340179073 special=255816561 forms=3426449 solved=265827 late=0 tries=2 3090s
+   irrational different=2: 25 forms
+   irrational different=3: 1059 forms
+   irrational different=4: 3124 forms
+   irrational different=5: 4048 forms
+   irrational different=6: 18210 forms
+   irrational different=7: 75277 forms
+   irrational different=8: 163097 forms
+   rational   different=1: 50 forms
+   rational   different=3: 140 forms
+   rational   different=4: 323 forms
+   rational   different=5: 287 forms
+   rational   different=6: 187 forms
+exit 0
