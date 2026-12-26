@@ -1,0 +1,16 @@
+Sat Dec 26 09:40:55 AM MST 2026
+6 pieces, sides 3 to 4, 4 to 5:
+['f36.txt', 'f46.txt'] distinct 771 771 only first 0 only second 0
+['f46.txt', 'w56.txt'] distinct 771 771 only first 0 only second 0
+7 pieces, sides 3 to 4, 4 to 5:
+['f37.txt', 'f47.txt'] distinct 7681 7709 only first 0 only second 28
+COMPLETE n=5 r=7 partitions=772133747 special=41282674 forms=149692 solved=17244 late=0 tries=2 4939s
+['f47.txt', 'w57.txt'] distinct 7709 7709 only first 0 only second 0
+8 pieces, sides 3 to 4, and side 4 to a random 1,500 of side 5's 116,912 parts:
+COMPLETE n=4 r=8 partitions=2340179073 special=255816561 forms=3426615 solved=265899 late=0 tries=2 4143s
+['f38.txt', 'f48.txt'] distinct 69211 74656 only first 0 only second 5445
+the side 5 sample was cut off by its time limit
+['f48.txt', 's58.txt'] distinct 74656 69690 only first 4972 only second 6
+no PERFECT anywhere
+FINISHED
+Sat Dec 26 09:41:51 AM MST 2026

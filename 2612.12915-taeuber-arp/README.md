@@ -14,13 +14,13 @@ It was answered in three days. [Roldán's page](https://github.com/ErikaRoldanRo
 |---|---|---|
 | 5 | all 1,046,238 on side 5 (and sides 3, 4) | none |
 | 6 | all 7,361,879 on side 4 (and side 3) | none |
-| 7 | all 137,746,408 on side 4 (and side 3) | none |
-| 8 | all 2,340,179,073 on side 4 | none |
+| 7 | all 772,133,747 on side 5 (and sides 3, 4) | none |
+| 8 | all 2,340,179,073 on side 4, **which is too small** (see below) | none so far |
 | 9 | a random part of side 4, ten minutes | **nine found**, all checked exactly |
 
 The nine at nine pieces: three of the known side 504, the known side 4,788, **two at side 9,576 and three at 33,768**. I did not find those last two sizes in CazzoKenny's papers or on Roldán's page. Coordinates are in `runs/fast_n4_r9_sample.log`, exact check in `verified-nine.txt`.
 
-So 5, 6, 7 and 8 all agree with "nine is the fewest", as far as side 4 can show. **It is a computer check, not a proof.** CazzoKenny's page says 5 and 6 are ruled out by a formal proof as well, so 7 and 8 are where a second check counts. How far side 4 can be trusted is the next section.
+So 5, 6 and 7 agree with "nine is the fewest". Eight does too, as far as side 4 can show, and side 4 does not show everything. **It is a computer check, not a proof.** CazzoKenny's page says 5 and 6 are ruled out by a formal proof as well, so 7 and 8 are where a second check counts. How far a small grid can be trusted has its own section below.
 
 ## How it works
 
@@ -43,16 +43,16 @@ Everything above depends on this, so I tested it. If a grid already shows every 
 | 4 | 14 | 14 | 14 | |
 | 5 | 92 | 93 | 93 | 93 |
 | 6 | 478 | 771 | 771 | 771 |
-| 7 | 1,428 | 7,681 | 7,709 | running (Dec 26, 8:30 AM) |
-| 8 | | 69,211 | running | a sample, running |
+| 7 | 1,428 | 7,681 | 7,709 | 7,709 |
+| 8 | | 69,211 | 74,656 | at least 6 more |
 
-So side 3 is enough for six pieces and misses 28 for seven. **For eight pieces, side 4 may well miss a few.** That is the weakest place here. The answers land in `runs/bigger-grid.txt`.
+So side 3 is enough for six pieces, and side 4 looks like enough for seven: side 5 lists 772,133,747 layouts and adds nothing. **For eight pieces side 4 is too small.** A short sample of side 5, cut off by its time limit, already found six equal-area hexagons that side 4 does not have. None of them is perfect. So the "none" for eight pieces is a "none on side 4", and I am not calling it a check of the claim until all of side 5 has run. That run started on Dec 26 at 4:02 PM. Results so far are in `runs/bigger-grid.txt`.
 
 `wide.cpp` is the program for side 5; `compare.py` compares two runs.
 
 ## Where it could be wrong
 
-- **"Every way the pieces can meet" is an assumption at side 4.** The nine-piece hexagon of side 4,788 cannot be squashed onto side 3 at all (`control9.cpp`); it needs side 4. An eight-piece layout that needs side 5 would be missed. See the table above.
+- **"Every way the pieces can meet" is an assumption on any one grid.** The nine-piece hexagon of side 4,788 cannot be squashed onto side 3 at all (`control9.cpp`); it needs side 4. Eight-piece layouts that need side 5 exist and were missed. See the table above.
 - For each arrangement the solver accepts one answer. An arrangement with a second answer would hide it. Whether it finds one does not depend on where it starts: on side 3 with six pieces I solved every one of the 991,823 layouts afresh, and no arrangement ever gave a different outcome.
 - The "forms" and "solved" counts in the logs are labels, and one arrangement can get more than one, so they differ a little between programs and runs. The hexagons themselves do not: the slow and the fast program find the same 771 for six pieces.
 - Fractions with a denominator over 5,000 would be read as irrational.

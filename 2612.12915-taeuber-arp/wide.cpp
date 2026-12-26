@@ -1,5 +1,5 @@
 // forms.cpp for hexagons of side n<=4, where a set of cells is one 128-bit word. Many threads, one shared table.
-// fast n r threads [starting layouts to try per form, default 6]
+// wide n r threads [starting layouts to try per form, default 6] [table bits] [part to start from, to pick up a run that died]
 #define NO_FORMS_MAIN
 #include "forms_dump.cpp"
 #include <thread>
@@ -33,7 +33,7 @@ int main(int c,char**v){int n=N_=atoi(v[1]);R_=atoi(v[2]);int th=atoi(v[3]);TRIE
  for(int x0=0;x0<2*n;x0++)for(int x1=x0+1;x1<=2*n;x1++)for(int y0=0;y0<2*n;y0++)for(int y1=y0+1;y1<=2*n;y1++)for(int s0=n;s0<3*n;s0++)for(int s1=s0+1;s1<=3*n;s1++){R r{x0,x1,y0,y1,s0,s1};R t=tight(r);if(memcmp(&r,&t,sizeof r))continue;ll a=area(r);if(a<=0||a>=cells)continue;M m=0;int cn=0;for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++)for(int u=0;u<2;u++)if(x+y+u>=s0&&x+y+u+1<=s1)m|=bit(id[{x,y,u}]),cn++;if(cn!=a)continue;Pl p{m,(int)a,{x0,x1,y0,y1,s0,s1}};idx[m]=all.size();all.push_back(p);}
  for(auto&p:all)at[ctz(p.m)].push_back(p);fprintf(stderr,"%d cells, %zu placements\n",cells,all.size());
  vector<array<int,2>> J;for(int i=0;i<(int)at[0].size();i++){M f=FULL&~at[0][i].m;if(R_<3)continue;auto&L=at[ctz(f)];for(int j=0;j<(int)L.size();j++)if(!(L[j].m&~f))J.push_back({i,j});}
- mt19937 g(1);shuffle(J.begin(),J.end(),g);atomic<size_t> nx{0};auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+ mt19937 g(1);shuffle(J.begin(),J.end(),g);atomic<size_t> nx{(size_t)(c>6?atoll(v[6]):0)};auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
  vector<thread> V;for(int t=0;t<th;t++)V.emplace_back([&]{for(size_t i;(i=nx++)<J.size();){W2 w;auto&a=at[0][J[i][0]];M f=FULL&~a.m;auto&b=at[ctz(f)][J[i][1]];memcpy(w.P[0],a.q,24);memcpy(w.P[1],b.q,24);int left=cells-a.a-b.a;if(left>=R_-2)w.go(f&~b.m,left,2);npart+=w.cnt;
-   if(i%(J.size()/20+1)==0){lock_guard<mutex> lk(mu);printf("  %zu/%zu partitions %lld forms %lld solved %lld table %.0f%% %.0fs\n",i,J.size(),(ll)npart,(ll)nform,(ll)nsolv,100.*nfull/(1ull<<LOG),el());fflush(stdout);if(nfull>0.9*(1ull<<LOG)){printf("TABLE FULL\n");exit(3);}}}});
+   if(i%(J.size()/400+1)==0){lock_guard<mutex> lk(mu);printf("  %zu/%zu partitions %lld forms %lld solved %lld table %.0f%% %.0fs\n",i,J.size(),(ll)npart,(ll)nform,(ll)nsolv,100.*nfull/(1ull<<LOG),el());fflush(stdout);if(nfull>0.9*(1ull<<LOG)){printf("TABLE FULL\n");exit(3);}}}});
  for(auto&t:V)t.join();printf("COMPLETE n=%d r=%d partitions=%lld special=%lld forms=%lld solved=%lld late=%lld tries=%d %.0fs\n",n,R_,(ll)npart,(ll)nspecial,(ll)nform,(ll)nsolv,(ll)nlate,TRIES,el());for(auto&t:T2)printf("   %s different=%d: %lld forms\n",t.first.first?"rational  ":"irrational",t.first.second,t.second);}

@@ -4,3 +4,4 @@ enum
 control9
 *.pkl
 __pycache__/
+wide
