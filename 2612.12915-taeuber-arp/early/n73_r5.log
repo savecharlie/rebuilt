@@ -1,0 +1,3 @@
+n=80 r=8 t=80 split 4+4 shapes 209: 4 x 4 nodes 157896 0
+   fewest shapes used twice: 4
+n=80 r=10 t=80 split 5+5 shapes 164: 8 x 8 nodes 595290 0

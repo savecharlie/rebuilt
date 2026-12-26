@@ -1,0 +1,13 @@
+near n=3850 different=6 : [0.350649350649,1.33532467532,0,0.649350649351,1,1.98467532468] [1.33532467532,2,0,0.649350649351,1.33532467532,2.57142857143] [1,2,0.571428571429,2,2.57142857143,3] [0.0779220779221,1.92207792208,0.649350649351,0.922077922078,1,2.57142857143] [0,0.989350649351,0.922077922078,1.57142857143,1,1.91142857143] [0.34,1.64935064935,0.922077922078,1.57142857143,1.91142857143,2.57142857143] [0,1,1.57142857143,2,1.57142857143,3]
+COMPLETE
+n=3 r=7 partitions=12172873 special=1375994 forms=103050 solved=16702 nosol=86348 bad=0 singular_steps=0 solved_on_retry=174 257s
+   irrational different=2: 8 forms
+   irrational different=3: 100 forms
+   irrational different=4: 407 forms
+   irrational different=5: 708 forms
+   irrational different=6: 4508 forms
+   irrational different=7: 10876 forms
+   rational   different=3: 9 forms
+   rational   different=4: 42 forms
+   rational   different=5: 40 forms
+   rational   different=6: 4 forms

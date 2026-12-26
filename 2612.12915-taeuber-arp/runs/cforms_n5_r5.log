@@ -1,0 +1,9 @@
+near n=1120 different=4 : [0,0.914285714286,0.0857142857143,1.19910714286,1,2.11339285714] [0.914285714286,1.4,0,1.48571428571,1,2.4] [1.4,2,0,1,1.4,3] [0,0.914285714286,1.19910714286,2,1.19910714286,2.4] [0.4,2,1,2,2.4,3]
+near n=1120 different=4 : [0.65625,1.4,0,1.25803571429,1,1.91428571429] [1.4,2,0,1,1.4,3] [0,0.65625,0.34375,1.91428571429,1,1.91428571429] [0,1.4,0.514285714286,2,1.91428571429,2.4] [0.4,2,1,2,2.4,3]
+COMPLETE
+n=5 r=5 partitions=1046238 special=16584 forms=359 solved=118 nosol=241 bad=0 singular_steps=4 solved_on_retry=9 216s
+   irrational different=3: 23 forms
+   irrational different=4: 16 forms
+   irrational different=5: 72 forms
+   rational   different=3: 1 forms
+   rational   different=4: 6 forms

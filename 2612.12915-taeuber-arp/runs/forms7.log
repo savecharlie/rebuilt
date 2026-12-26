@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/ivy/rebuilt/2612.12915-taeuber-arp/forms.py", line 147, in <module>
+    if __name__=='__main__': main()
+  File "/home/ivy/rebuilt/2612.12915-taeuber-arp/forms.py", line 125, in main
+    D=np.frombuffer(b,np.int32).reshape(-1,r,6);count+=len(D)
+ValueError: cannot reshape array of size 16960 into shape (7,6)

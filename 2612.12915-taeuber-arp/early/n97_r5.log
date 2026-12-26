@@ -1,0 +1,7 @@
+n=100 r=10 t=100 split 5+5 shapes 254: 8 x 8 nodes 1740983 0
+   fewest shapes used twice: 5
+n=104 r=8 t=104 split 4+4 shapes 284: 4 x 4 nodes 127547 0
+   fewest shapes used twice: 4
+n=112 r=8 t=112 split 4+4 shapes 278: 4 x 4 nodes 183181 0
+   fewest shapes used twice: 4
+n=120 r=8 t=120 split 4+4 shapes 485: 4 x 4 nodes 753083 0

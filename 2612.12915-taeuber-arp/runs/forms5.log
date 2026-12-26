@@ -1,0 +1,9 @@
+e_3_5.bin: 80964 partitions, +350 forms up to symmetry, +93 new equal-area cuttings, 6s
+e_4_5.bin: 355851 partitions, +10 forms up to symmetry, +0 new equal-area cuttings, 21s
+{'special': 10140, 'no solution in this form': 242, 'solved': 118}
+r=5: 93 equal-area cuttings up to symmetry
+   irrational with 3 different shapes: 16
+   irrational with 4 different shapes: 16
+   irrational with 5 different shapes: 56
+   rational   with 3 different shapes: 1
+   rational   with 4 different shapes: 4

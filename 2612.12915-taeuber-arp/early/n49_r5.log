@@ -1,0 +1,7 @@
+n=56 r=8 t=56 split 4+4 shapes 83: 4 x 4 nodes 19954 0
+   fewest shapes used twice: 4
+n=60 r=10 t=60 split 5+5 shapes 115: 8 x 8 nodes 396579 0
+   fewest shapes used twice: 5
+n=64 r=8 t=64 split 4+4 shapes 119: 4 x 4 nodes 40666 0
+   fewest shapes used twice: 4
+n=72 r=8 t=72 split 4+4 shapes 165: 4 x 4 nodes 75705 0

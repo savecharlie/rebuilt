@@ -1,0 +1,33 @@
+96 cells, 8249 placements
+  0/31497 partitions 1447 forms 864 solved 177 table 0% 0s
+near n=3850 different=6 : [0.335324675325,1.57142857143,0,0.664675324675,1,1.64935064935] [1.57142857143,2,0,1,1.57142857143,3] [0,1.57142857143,0.0779220779221,1.92207792208,1.64935064935,1.92207792208] [0,0.984675324675,0.664675324675,1.64935064935,1,1.64935064935] [0.911428571429,1.57142857143,0.350649350649,1.66,1.92207792208,2.57142857143] [0.571428571429,2,1,2,2.57142857143,3] [0,0.911428571429,1.01064935065,2,1.92207792208,2.57142857143]
+  1575/31497 partitions 6616680 forms 134843 solved 17218 table 2% 21s
+  3150/31497 partitions 13709648 forms 140055 solved 17388 table 2% 33s
+  4725/31497 partitions 20374119 forms 141487 solved 17451 table 2% 45s
+  6300/31497 partitions 27093597 forms 141917 solved 17465 table 2% 56s
+  7875/31497 partitions 33275218 forms 142212 solved 17483 table 2% 66s
+  9450/31497 partitions 40164680 forms 142286 solved 17485 table 2% 79s
+  11025/31497 partitions 46950355 forms 142351 solved 17486 table 2% 92s
+  12600/31497 partitions 54097516 forms 142415 solved 17487 table 2% 106s
+  14175/31497 partitions 61113294 forms 142433 solved 17488 table 2% 119s
+  15750/31497 partitions 68328372 forms 142451 solved 17491 table 2% 132s
+  17325/31497 partitions 75443503 forms 142473 solved 17491 table 2% 147s
+  18900/31497 partitions 82440932 forms 142479 solved 17491 table 2% 159s
+  20475/31497 partitions 90318588 forms 142479 solved 17491 table 2% 172s
+  22050/31497 partitions 97168115 forms 142479 solved 17491 table 2% 188s
+  23625/31497 partitions 103493465 forms 142479 solved 17491 table 2% 201s
+  25200/31497 partitions 109599003 forms 142479 solved 17491 table 2% 212s
+  26775/31497 partitions 116497259 forms 142479 solved 17491 table 2% 228s
+  28350/31497 partitions 123201033 forms 142479 solved 17491 table 2% 241s
+  29925/31497 partitions 130647138 forms 142479 solved 17491 table 2% 258s
+COMPLETE n=4 r=7 partitions=137746408 special=10011341 forms=142479 solved=17491 late=0 tries=2 269s
+   irrational different=2: 8 forms
+   irrational different=3: 98 forms
+   irrational different=4: 447 forms
+   irrational different=5: 745 forms
+   irrational different=6: 4765 forms
+   irrational different=7: 11338 forms
+   rational   different=3: 10 forms
+   rational   different=4: 39 forms
+   rational   different=5: 38 forms
+   rational   different=6: 3 forms
