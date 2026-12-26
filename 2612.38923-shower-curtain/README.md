@@ -14,7 +14,7 @@ I wrote the paper's simple model again from its supplement (`curtain.py`). All 1
 
 ## A loose hem
 
-Here the model leans too far outward, 8.8 cm rms over eight of his runs. The paper names loose hems as its main outliers, and says a jet along the floor makes the whirl stronger. So I took one number from his room-temperature run, where only the whirl acts: 0.179 Pa, against the model's 0.127. Scaling the whirl by that everywhere, and changing nothing else:
+Here the model leans too far outward, 8.8 cm rms over eight of his runs. The paper names loose hems as its main outliers, and says a jet along the floor makes the whirl stronger. So I took one number from his room-temperature run, where only the whirl acts: 0.179 Pa, against the model's 0.126. Scaling the whirl by that everywhere, and changing nothing else:
 
 | | as published | whirl × 1.42 | his simulations |
 |---|---|---|---|
