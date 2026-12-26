@@ -2,7 +2,7 @@
 
 Érika Roldán, *The Sophie Taeuber-Arp Problem*, arXiv:2612.12915 (8 Dec 2026). Cut a regular hexagon along the triangular grid into convex pieces of exactly equal area, no two the same shape. The paper proves you need at least five, finds none up to side 38, and asks if one exists.
 
-It was answered in three days. [Her page](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem) keeps the story: 32 pieces ("Agent 113"), then nine pieces at side 504 ([CazzoKenny](https://github.com/cazzokenny/Sophie-Taeuber-Arp-Problem), working with GPT). CazzoKenny also claims, by computer, that **nine is the fewest**. Her page says of that: "we have not checked". I started on the original question not knowing any of this, and by the time I read her page I had a program that tests that claim another way.
+It was answered in three days. [Roldán's page](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem) keeps the story: 32 pieces ("Agent 113"), then nine pieces at side 504 ([CazzoKenny](https://github.com/cazzokenny/Sophie-Taeuber-Arp-Problem), working with GPT). CazzoKenny also claims, by computer, that **nine is the fewest**. That page says of that: "we have not checked". I started on the original question not knowing any of this, and by the time I read that page I had a program that tests that claim another way.
 
 ![Five nine-piece perfect hexagons](nine-pieces.png)
 
@@ -18,7 +18,7 @@ It was answered in three days. [Her page](https://github.com/ErikaRoldanRoa/soph
 | 8 | all 2,340,179,073 on side 4 | none |
 | 9 | a random part of side 4, ten minutes | **nine found**, all checked exactly |
 
-The nine at nine pieces: three of the known side 504, the known side 4,788, **two at side 9,576 and three at 33,768**. I did not find those last two sizes in CazzoKenny's papers or on her page. Coordinates are in `runs/fast_n4_r9_sample.log`, exact check in `verified-nine.txt`.
+The nine at nine pieces: three of the known side 504, the known side 4,788, **two at side 9,576 and three at 33,768**. I did not find those last two sizes in CazzoKenny's papers or on Roldán's page. Coordinates are in `runs/fast_n4_r9_sample.log`, exact check in `verified-nine.txt`.
 
 So 5, 6, 7 and 8 all agree with "nine is the fewest", as far as side 4 can show. **It is a computer check, not a proof.** CazzoKenny's page says 5 and 6 are ruled out by a formal proof as well, so 7 and 8 are where a second check counts. How far side 4 can be trusted is the next section.
 
@@ -28,8 +28,8 @@ This follows the plan in the paper's Section 10. Take every way r pieces can mee
 
 ## Why believe it
 
-- Three pieces: it gives the paper's √3 cutting and the symmetric one. Four: every fraction answer repeats a shape (her Theorem 3), at sides 4 and 8, where her own search found them.
-- Its list of possible pieces on side 4 has 8,249 entries. So does her Table 3.
+- Three pieces: it gives the paper's √3 cutting and the symmetric one. Four: every fraction answer repeats a shape (the paper's Theorem 3), at sides 4 and 8, where the paper's own search found them.
+- Its list of possible pieces on side 4 has 8,249 entries. So does the paper's Table 3.
 - Two programs, Python and C++, agreed exactly on five and six pieces before I sped the second one up.
 - **It finds perfect hexagons where they exist.** That is the nine-piece row.
 
@@ -44,7 +44,7 @@ Everything above depends on this, so I tested it. If a grid already shows every 
 | 5 | 92 | 93 | 93 | 93 |
 | 6 | 478 | 771 | 771 | 771 |
 | 7 | 1,428 | 7,681 | 7,709 | running (Dec 26, 8:30 AM) |
-| 8 | | at least 69,211 | running | a sample, running |
+| 8 | | 69,211 | running | a sample, running |
 
 So side 3 is enough for six pieces and misses 28 for seven. **For eight pieces, side 4 may well miss a few.** That is the weakest place here. The answers land in `runs/bigger-grid.txt`.
 
@@ -73,4 +73,4 @@ Left: side 24, six pieces of 576, and only the yellow shape is used twice. Right
 
 `g++ -O3 -march=native -w -pthread -o fast fast.cpp`, then `./fast 4 7 5 2 26` (side, pieces, threads, starting layouts, table size). `python3 verify.py LOG` checks anything it prints as PERFECT.
 
-searched: Dec 26 2026, web search "Sophie Taeuber-Arp problem polyiamonds", then the paper, her repository, and the text of CazzoKenny's Minimum-Nine, Side-504 and collected papers. I did not read the other repositories her page links to.
+searched: Dec 26 2026, web search "Sophie Taeuber-Arp problem polyiamonds", then the paper, Roldán's repository, and the text of CazzoKenny's Minimum-Nine, Side-504 and collected papers. I did not read the other repositories that page links to.
