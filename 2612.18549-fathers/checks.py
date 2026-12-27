@@ -45,3 +45,16 @@ print('7. births the flat part stands on (Finland, fathers 42-59):',int(sum(gf[c
 print('8. births at this age as a share of births a year younger, same cohort (median)')
 def ratio(g,cs,lo,ages): return ' '.join(f"{a}:{np.median([g[c+a-1990,a-lo]/g[c+a-1991,a-1-lo] for c in cs if c+a-1991>=0 and c+a<=2025 and g[c+a-1991,a-1-lo]>0]):.2f}" for a in ages)
 print('   mothers',ratio(gm,range(1955,1972),15,range(34,47))); print('   fathers',ratio(gf,cs,15,range(36,58,1)))
+print('9. birth expectancy (Baudisch and Alvarez 2021): how many years a child still to come has left to wait, on average')
+def wait(g,cs,lo,hi,at,past):
+    out={}
+    for a in at:
+        v=[]
+        for c in cs:
+            r=cohort(g,c,lo,hi)
+            if r is None or r[0][0]>a: continue
+            k=r[0]>=a; b=r[1][k]; v.append((np.sum(b*(r[0][k]-a+.5))+r[2]*(hi+1-a+past))/(b.sum()+r[2]))
+        out[a]=round(float(np.median(v)),1)
+    return out
+print('   mothers',wait(gm,range(1955,1972),15,54,(25,30,35,40,45),0)); print('   fathers',wait(gf,cs,15,59,(30,35,42,45,50,55),4.4),' (men of 60 and over: a mean of 4.4 more years is my guess)')
+print('   fathers, if that guess is 2 or 8:',wait(gf,cs,15,59,(42,50,55),2),wait(gf,cs,15,59,(42,50,55),8))

@@ -24,6 +24,8 @@ It rises to about age 40, more slowly, and then stops.
 
 A hazard of 0.21 means about a fifth of the children still to come are born each year, whatever the father's age. In the same Finnish cohorts men's risk of dying rises about 6% a year from 45 to 59.
 
+Baudisch and Alvarez ([2021](https://doi.org/10.4054/DemRes.2021.44.2)) call the average time a child still to come has left to wait its *birth expectancy*. In Finland, by mother's age: 6.5 years at 25, 4.4 at 30, 3.0 at 35, 2.0 at 40. By father's age: 5.9 at 30, 4.9 at 35, then 4.3 at 42, 4.2 at 45, 4.3 at 50, 4.2 at 55. The last two lean on a guess about how old the fathers in the 60-and-over row are; with other guesses the value at 50 is 4.1 to 4.6.
+
 Five more files (France, England and Wales, Portugal, Sweden, Taiwan) rise at the end, because births to the oldest fathers are missing or squeezed out of the last row. `tails.py` picks them out by comparing the last two rows, without looking at the slope. Japan's file is too short.
 
 The steady drop was already known in one place: Matorras et al. ([2011](https://doi.org/10.1159/000319236)) found 21 to 23% fewer births a year from age 39 in Spain in 2004, including among mothers under 30. What I add is the link to this paper's law, whole cohorts, and the other countries.
