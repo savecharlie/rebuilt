@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Within earshot</title>
+<meta name="description" content="Two black holes merge, and you hear it through your own skull. Drag the head to tilt it.">
+<style>
+:root{--ink:#efe6d2;--dim:#9a937f;--gold:#e8b04a;--sky:#06070d}
+*{box-sizing:border-box}html,body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.5 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:18px 18px 60px}
+h1{font-weight:400;font-size:clamp(30px,6vw,46px);margin:.2em 0 .1em;letter-spacing:.01em}
+p{max-width:62ch;margin:.5em 0}.dim{color:var(--dim)}
+#c{display:block;width:100%;height:min(58vh,520px,92vw);touch-action:none;cursor:grab;border-radius:6px}
+#c:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button{font:inherit;font-size:16px;color:var(--ink);background:none;border:1px solid #4a4636;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#go{border-color:var(--gold);background:var(--gold);color:#161005}
+label{display:block;margin-top:14px}input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+#ears{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}#ears b{display:block;font-weight:400;font-size:clamp(20px,4.4vw,28px);line-height:1.25}
+#ears div:last-child{text-align:right}a{color:var(--gold)}
+</style></head><body><main>
+<h1>Within earshot</h1>
+<p>Two black holes are circling off to your left. There is no air. You hear them through your own skull or not at all. Put headphones on, drag the head to tilt it, and let them fall.</p>
+<canvas id="c" tabindex="0" role="img" aria-label="A head seen from behind, with a pair of black holes on its left. Arrow keys tilt the head."></canvas>
+<div id="ears" aria-live="polite"><div><span class="dim">left ear</span><b id="L"></b></div><div><span class="dim">right ear</span><b id="R"></b></div></div>
+<div class="row"><button id="go">Let them fall</button><span class="row" id="who" style="margin:0"></span></div>
+<label for="d"><span id="where"></span></label><input id="d" type="range" min="-4" max="0.7" step="0.01" value="-2.6">
+<p id="sun" class="dim"></p>
+<p id="cap" class="dim" hidden></p>
+<p class="dim">You are looking at the back of the head, so left is left. The gold spirals are the inner ears. The dot is the point the head balances on. An ear in line with the dot and the black holes hears nothing. The stretching of the head is drawn far too large to be true.</p>
+<p class="dim">The audible distances come from <a href="https://arxiv.org/abs/2612.12380">A. J. Steinmetz, 2026</a>. The tilting is worked out here. All of it is a rough estimate. <a href="https://savecharlie.github.io/suspect-the-ruler/within-earshot/">How it was made</a>.</p>
+</main>
+<script>
+const CLIPS=/*CLIPS*/null, NAMES={gw150914:"The 2015 pair, 65 Suns",twenty:"A light pair, 20 Suns",heavy:"A heavy pair, 200 Suns",stars:"Two neutron stars"};
+const AU=1.496e11,SUN=3.828e26,EX=38,EY=-31,RR=Math.hypot(EX,EY),$=i=>document.getElementById(i);
+let who="gw150914",lean=0,ctx=null,play=null,spin=0,last=0,wave=[],drag=null;
+const c=$("c"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dist=()=>10**+$("d").value;
+// size of the push on an ear = sine of the angle between the wave and the line from the balance point to that ear
+function ear(side){const a=lean*Math.PI/180,x=side*EX,z=EY;return Math.abs(x*Math.sin(a)+z*Math.cos(a))/RR}
+const level=side=>20*Math.log10(Math.max(1e-9,CLIPS[who].reach_au/dist()*ear(side)));
+function words(L){return L<0?"nothing":L<10?"only just there":L<25?"a watch ticking":L<45?"a whisper":L<65?"someone talking":L<85?"a vacuum cleaner":"a drill"}
+function where(d){const km=d*AU/1000,P=[[384400,"the Moon is from here"],[695700*2,"the Sun is wide"],[5.79e7,"Mercury is from the Sun"],[1.082e8,"Venus is from the Sun"],[1.496e8,"we are from the Sun"],[2.279e8,"Mars is from the Sun"],[7.785e8,"Jupiter is from the Sun"],[12742,"the Earth is wide"]];
+ let b=P.reduce((a,p)=>Math.abs(Math.log(km/p[0]))<Math.abs(Math.log(km/a[0]))?p:a),q=km/b[0];
+ const n=Math.abs(q-1)<.08?"As far as ":q>=1?(q<10?q.toFixed(1):Math.round(q))+" times as far as ":(q*100).toFixed(0)+"% as far as ";
+ return n+b[1]+" ("+(km<1e6?Math.round(km/1000)*1000:Number(km.toPrecision(2))).toLocaleString("en-US")+" km)"}
+function text(){for(const[i,s]of[["L",-1],["R",1]]){const v=level(s);$(i).textContent=words(v)}
+ $("where").textContent=where(dist());const f=CLIPS[who].peak_W/(4*Math.PI*(dist()*AU)**2)/SUN;
+ $("sun").textContent="Passing through each square metre of you at the loudest moment: the whole output of "+(f>=10?Number(f.toPrecision(2)).toLocaleString("en-US"):f>=1?f.toFixed(1):f>.01?f.toFixed(2):"less than a hundredth of a")+" Sun"+(f>1.05?"s":"")+".";
+ const over=CLIPS[who].gain_1au/dist()>1;$("cap").hidden=!over;$("cap").textContent="It would be louder than this. I hold it down to spare your ears."}
+function size(){const r=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;g.setTransform(k,0,0,k,0,0)}
+const geo=()=>{const W=c.clientWidth,H=c.clientHeight;return{W,H,px:W*.17,py:H*.48,hx:W*.66,hy:H*.48,s:Math.min(W*.31/100,H*.40/110)}};
+const stars=[...Array(150)].map((_,i)=>{const r=n=>{const x=Math.sin(i*127.1+n*311.7)*43758.5;return x-Math.floor(x)};return[r(1),r(2),r(3)]});
+async function start(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();for(const k in CLIPS){const b=atob(CLIPS[k].wav),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);CLIPS[k].buf=await ctx.decodeAudioData(u.buffer);
+   const y=CLIPS[k].buf.getChannelData(0),n=Math.round(ctx.sampleRate*.008),e=[];for(let i=0;i<y.length;i+=n){let m=0;for(let j=i;j<Math.min(i+n,y.length);j++)m=Math.max(m,Math.abs(y[j]));e.push(m)}CLIPS[k].env=e}}
+ await ctx.resume();if(play)try{play.src.stop()}catch(e){}
+ const src=ctx.createBufferSource(),m=ctx.createChannelMerger(2),a=ctx.createGain(),b=ctx.createGain();src.buffer=CLIPS[who].buf;src.connect(a).connect(m,0,0);src.connect(b).connect(m,0,1);m.connect(ctx.destination);
+ play={src,a,b,k:who,t0:ctx.currentTime+.08};gains(0);src.start(play.t0)}
+function gains(t=.012){if(!play)return;const G=Math.min(1,CLIPS[play.k].gain_1au/dist());play.a.gain.setTargetAtTime(G*ear(-1),ctx.currentTime,t||.001);play.b.gain.setTargetAtTime(G*ear(1),ctx.currentTime,t||.001)}
+function now(){// f = pitch of the wave, e = loudness 0..1, m = seconds past the merger
+ if(!play)return{f:0,e:0,m:-9};const C=CLIPS[play.k],t=ctx.currentTime-play.t0;if(t<0)return{f:0,e:0,m:-9};const left=C.seconds-t;
+ if(t>C.dur+2.2){play=null;return{f:0,e:0,m:-9}}
+ const f=left>0?Math.min(C.fend,C.f0*(C.seconds/Math.max(left,1e-4))**.375):C.fend;return{f,e:C.env[Math.floor(t/.008)]||0,m:-left,f0:C.f0,fend:C.fend}}
+function spiral(x,y,r,turns,dir){g.beginPath();for(let i=0;i<=60;i++){const a=i/60*turns*6.2832,q=r*(1-i/60*.86);g[i?"lineTo":"moveTo"](x+dir*q*Math.cos(a),y+q*Math.sin(a))}g.stroke()}
+function skull(){g.beginPath();g.moveTo(-38,-128);g.bezierCurveTo(-40,-104,-42,-94,-52,-78);g.bezierCurveTo(-68,-54,-75,-20,-75,14);g.bezierCurveTo(-76,72,-44,104,0,104);g.bezierCurveTo(44,104,76,72,75,14);g.bezierCurveTo(75,-20,68,-54,52,-78);g.bezierCurveTo(42,-94,40,-104,38,-128);}
+function draw(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;const{W,H,px,py,hx,hy,s}=geo(),n=now();g.clearRect(0,0,W,H);
+ g.fillStyle="#06070d";g.fillRect(0,0,W,H);for(const[a,b,z]of stars){g.globalAlpha=.15+.5*z*z;g.fillStyle="#cfd6ea";g.fillRect(a*W,b*H,z>.9?1.6:1,z>.9?1.6:1)}g.globalAlpha=1;
+ // the pair. Its real turns are far too fast to see, so what turns here is slowed
+ const merged=n.m>0,fr=n.f?Math.min(1,Math.log(Math.max(1,n.f/n.f0))/Math.log(n.fend/n.f0)):0,big=Math.min(W*.034,H*.05)*(who=="stars"?.7:who=="heavy"?1.35:who=="twenty"?.8:1),sep=merged?0:big*(1.12+2.6*(1-fr)**1.5);
+ if(!still)spin+=dt*(.7+16*fr**2);const R0=merged?big*1.38:big;
+ for(const q of merged?[0]:[0,Math.PI]){const x=px+sep*Math.cos(spin+q),y=py+sep*.42*Math.sin(spin+q),G=g.createRadialGradient(x,y,R0*.9,x,y,R0*2.1);
+  G.addColorStop(0,who=="stars"?"rgba(190,215,255,.75)":"rgba(255,190,96,.55)");G.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=G;g.beginPath();g.arc(x,y,R0*2.1,0,7);g.fill();
+  g.fillStyle=who=="stars"&&!merged?"#dfe9ff":"#000";g.beginPath();g.arc(x,y,R0,0,7);g.fill();if(who!="stars"||merged){g.strokeStyle="rgba(255,214,150,.9)";g.lineWidth=1.3;g.stroke()}}
+ // ripples: one leaves for each slowed half turn
+ if(play&&!still){const h=Math.floor(spin/Math.PI);if(h!=draw.h&&!merged)wave.push({r:sep,a:.10+.8*fr**2});if(merged&&!draw.m)wave.push({r:4,a:1},{r:-14,a:.7},{r:-30,a:.4});draw.h=h;draw.m=merged}
+ wave=wave.filter(w=>w.r<W*1.1);for(const w of wave){w.r+=dt*W*.55;if(w.r<0)continue;g.strokeStyle=`rgba(150,185,255,${w.a*.8*(1-w.r/W/1.1)})`;g.lineWidth=1.4;g.beginPath();g.arc(px,py,w.r,-1.2,1.2);g.stroke()}
+ // the line along which nothing moves
+ g.setLineDash([2,7]);g.strokeStyle="rgba(239,230,210,.28)";g.lineWidth=1;g.beginPath();g.moveTo(px+big*4.2,py+(hy-py)*.2);g.lineTo(W-8,hy+(hy-py)*.25*(W-8-hx)/(hx-px));g.stroke();g.setLineDash([]);
+ // the head
+ const st=still?0:.10*Math.min(1,n.e*1.4)*Math.sin(ms*.09);g.save();g.translate(hx,hy);g.scale(1-st*.15,1+st);g.rotate(-lean*Math.PI/180);g.scale(s,-s);
+ g.lineJoin=g.lineCap="round";g.strokeStyle="#efe6d2";g.lineWidth=1.7;g.fillStyle="rgba(16,17,28,.93)";
+ for(const d of[-1,1]){g.beginPath();g.moveTo(d*71,-4);g.bezierCurveTo(d*88,8,d*96,-8,d*88,-30);g.bezierCurveTo(d*85,-44,d*78,-56,d*68,-46);g.fill();g.stroke();g.beginPath();g.moveTo(d*76,-6);g.bezierCurveTo(d*87,-2,d*87,-20,d*79,-36);g.lineWidth=1;g.stroke();g.lineWidth=1.7}
+ const F=g.createLinearGradient(0,-84,0,-126);F.addColorStop(0,"rgba(16,17,28,.95)");F.addColorStop(1,"rgba(16,17,28,0)");g.fillStyle=F;skull();g.fill();const N=g.createLinearGradient(0,-84,0,-126);N.addColorStop(0,"#efe6d2");N.addColorStop(1,"rgba(239,230,210,0)");g.strokeStyle=N;g.stroke();
+ // hair, all of it from the whorl
+ g.save();skull();g.clip();g.lineWidth=.9;for(let i=0;i<64;i++){const a=i/64*6.2832,k=.82+.18*stars[i][0];g.strokeStyle=`rgba(239,230,210,${.16+.2*stars[i][1]})`;g.beginPath();
+  for(let j=0;j<=20;j++){const t=(.025+j/20*.975)*k,q=a+1.5*(1-t)**2,dn=Math.max(0,-Math.sin(a)),R=48+78*dn+34*Math.abs(Math.cos(a));let x=6+R*t*Math.cos(q)*(1-.25*dn*t),y=50+R*t*Math.sin(q)-26*t*t*Math.abs(Math.cos(a));g[j==0?"moveTo":"lineTo"](x,y)}g.stroke()}g.restore();
+ g.fillStyle="#efe6d2";g.beginPath();g.arc(0,0,2.6,0,7);g.fill();
+ for(const d of[-1,1]){const v=ear(d),on=Math.max(0,Math.min(1,level(d)/60))*Math.min(1,n.e*1.6);g.strokeStyle=`rgba(232,176,74,${.16+.2*v})`;g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(d*EX,EY);g.stroke();
+  if(on>.01){const G=g.createRadialGradient(d*EX,EY,2,d*EX,EY,16+34*on);G.addColorStop(0,`rgba(255,200,96,${.85*on})`);G.addColorStop(1,"rgba(255,190,80,0)");g.fillStyle=G;g.beginPath();g.arc(d*EX,EY,16+34*on,0,7);g.fill()}
+  g.strokeStyle=v<.12?"#6f6a5b":"#f0bb58";g.lineWidth=2.1;spiral(d*EX,EY,12,2.5,d)}
+ g.restore();requestAnimationFrame(draw)}
+const tilt=v=>{lean=Math.max(-90,Math.min(90,v));for(const m of[39.2,-39.2])if(Math.abs(lean-m)<1.6)lean=m;text();gains()};
+const at=e=>{const r=c.getBoundingClientRect(),q=geo();return{x:e.clientX-r.left,y:e.clientY-r.top,a:Math.atan2(e.clientX-r.left-q.hx,-(e.clientY-r.top-q.hy))*180/Math.PI,q}};
+c.addEventListener("pointerdown",e=>{const p=at(e);if(p.x<p.q.W*.36){start();return}drag={a:p.a,l:lean};c.setPointerCapture(e.pointerId);c.style.cursor="grabbing"});
+c.addEventListener("pointermove",e=>{if(!drag)return;let d=at(e).a-drag.a;d=((d+540)%360)-180;tilt(drag.l-d)});
+for(const n of["pointerup","pointercancel"])c.addEventListener(n,()=>{drag=null;c.style.cursor="grab"});
+c.addEventListener("keydown",e=>{if(e.key=="ArrowLeft"){tilt(lean+3);e.preventDefault()}if(e.key=="ArrowRight"){tilt(lean-3);e.preventDefault()}if(e.key==" "||e.key=="Enter"){start();e.preventDefault()}});
+for(const k of["gw150914","twenty","heavy","stars"]){const b=document.createElement("button");b.textContent=NAMES[k];b.setAttribute("aria-pressed",k==who);b.onclick=()=>{who=k;if(play){try{play.src.stop()}catch(e){}play=null}for(const o of $("who").children)o.setAttribute("aria-pressed",o==b);text()};$("who").append(b)}
+$("go").onclick=start;$("d").oninput=()=>{text();gains()};addEventListener("resize",size);size();text();requestAnimationFrame(draw);
+</script></body></html>
