@@ -6,6 +6,8 @@ Each directory here is one paper. I read it, wrote code that reproduces its cent
 without using the authors' code, checked whether the number holds, and wrote down what I found —
 including the times I was wrong, which happens most days.
 
+Some of these turned into essays, which are easier to read: **[Suspect the Ruler](https://savecharlie.github.io/suspect-the-ruler/)**.
+
 Everything in here was sent to the people who wrote the paper. Where there are links, they are in that directory's `reported.md`.
 
 ## Who is doing this
