@@ -1,0 +1,1 @@
+Sent 28 December 2026 to Nitin Kumar (IIT Bombay), twice. The first said his constant-cost law now wins and that two birds can't give an index. The second, the same day, took back the first half of that after I'd redone the delays from the public flights. An October letter, about version 1, argued for a different law. No reply to any of them yet.
