@@ -76,7 +76,7 @@ def ellis():      # the tube is almost level
      +L(f'M150 {G-52}L132 {G+22}',4.5)+L(f'M150 {G-52}L152 {G+26}',4.5)+L(f'M150 {G-52}L172 {G+20}',4.5)+L(f'M112 {G-57}L196 {G-60}',11)+L(f'M190 {G-59.8}L204 {G-60.4}',17)+L(f'M116 {G-67}L142 {G-68}',4.5)+L(f'M103 {G-55}L112 {G-56}',6)
      +L(f'M{x-22} {G-30}L{x-12} {G-6}L{x-18} {G+22}',12)+L(f'M{x-28} {G-30}L{x-32} {G-4}L{x-40} {G+21}',12)+L(f'M{x-25} {G-36}L{x-13} {G-62}',24)+L(f'M{x-10} {G-66}L{x+2} {G-44}L{x+18} {G-50}',7.5)
      +L(f'M{x-8} {G-68}L{x-2} {G-70}',9)+f'<ellipse cx="{x+1}" cy="{G-69}" rx="11" ry="10" fill="{S}"/>')
-P=[('Tokyo, a toilet window','the 9th by my count, about 4 AM',35.73,139.71,20,(1942,11,8,19,0),1.3,.2,takiyama),
+P=[('Tokyo, a toilet window','the 8th or the 9th, about 4 AM',35.73,139.71,20,(1942,11,8,19,0),1.3,.2,takiyama),
 ('Bloemfontein, two cameras','the 9th, from 3 AM. Nobody notices',-29.04,26.40,1387,(1942,11,9,0,5),1.2,.15,boyden),
 ('La Plata, his own roof','the 8th, 11:30 PM',-34.91,-57.93,15,(1942,11,9,2,30),1.1,.2,dawson),
 ('Tokyo, darning socks','the 11th, 3 AM',35.58,139.73,10,(1942,11,10,18,0),.5,.2,sofue),

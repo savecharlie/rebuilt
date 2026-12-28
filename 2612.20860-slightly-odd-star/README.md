@@ -19,29 +19,35 @@ Yamamoto Issei puts him first in a table of fifteen independent discoverers in t
 
 ## Was it the 8th?
 
-I think it was the 9th. Every date of his that can be checked comes right a day later:
+It may have been the 9th. Two soft things point that way:
 
-| what he says | as written | one day later | two days later |
-|---|---|---|---|
-| the first morning he stayed home from school | 8th, a Sunday | Monday | Tuesday |
-| went back to school | 15th, a Sunday | Monday | Tuesday |
-| the newspaper he saw it in | "the 13th's, I think" | 14th, the day Kanda says it was in papers all over the country | 15th |
-| very cold | 7.2 °C, the mildest morning from the 7th to the 13th | 4.2 °C | 2.9 °C |
-| clear | after a weak front: traces of rain on the 7th at Yokohama and Chōshi, on the 7th and 8th at Matsumoto | dry at all four stations | dry |
+- He says the 8th was the first morning he stayed home from school. It was a Sunday. (He also says he went back on the 15th, another Sunday. I don't know whether his school met on Sundays in wartime.)
+- He says it was very cold. In Tokyo the 8th was the mildest morning from the 7th to the 13th, at 7.2 °C, after a weak front that left traces of rain at Yokohama and Chōshi on the 7th and at Matsumoto on both days. The 9th was 4.2 °C. The drop is there at all four stations in `weather.csv` (Japan Meteorological Agency). Kanamori Teiju wrote from Matsumoto that it had been clear "since the morning of the 9th".
 
-(`weather.csv`, Japan Meteorological Agency daily figures.) Kanamori Teiju, who saw it at Matsumoto on the 11th, wrote that it had been clear there "since the morning of the 9th".
+What he says about the sky fits about four o'clock on either morning: Orion far over to the west, Canis Major a little to the west (`sky.py`).
 
-What he says about the sky fits about four o'clock on any of these mornings: Orion far over to the west, Canis Major a little to the west (`sky.py`).
-
-In time order, if it was the 9th:
+Either way he comes before Dawson:
 
 | | UT |
 |---|---|
-| Takiyama, between 3 and 4 | 8 Nov, 18:00 to 19:00 |
+| Takiyama, between 3 and 4, if it was the 8th | 7 Nov, 18:00 to 19:00 |
+| the same, if it was the 9th | 8 Nov, 18:00 to 19:00 |
 | two Harvard plates at Bloemfontein | 9 Nov, 00:04 to 02:04 |
 | Dawson, about 23:30 | 9 Nov, about 02:30 |
 
 The paper gives Dawson's time as both 23:30 and 9.2 November UT, which is 04:48. Argentina was three hours behind UT that spring, so those are two hours apart.
+
+## Was he a good observer?
+
+There's one check. In the letter he says he looked again on the 16th, through a lot of cloud, and the star was still just slightly brighter than ζ Puppis (2.25). [Edison Pettit](https://articles.adsabs.harvard.edu/pdf/1943PASP...55...14P) was following it with a photometer at Mount Wilson. Between his nights, half past three in Tokyo comes out like this:
+
+| | nova |
+|---|---|
+| 16th | 2.0 |
+| 17th | 2.5 |
+| 18th | 3.0 |
+
+So he was right, on that date and no other. But Kanda had printed a light curve in January 1943 and the letter is from July, so he could have seen it. The postcard says "this morning" and is dated the 18th, which doesn't fit unless it was written on the 16th.
 
 ## The plates
 
@@ -59,15 +65,19 @@ On all three the nova's halo is darker than that of any comparison star, so thes
 
 So the star was within a magnitude of its peak by midnight UT on the 8th. On the postcard it's a little brighter than stars of magnitude 1.5 to 2.4.
 
+Pettit thought the first report, almost first magnitude on the 9th, was brighter than one would expect "unless the nova experienced a pre-maximum halt", meaning it stopped partway up and waited. The same camera gives the same brightness on two nights running here, and he has it at 0.7 later on the 10th and 0.35 on the 11th. That's what a halt would look like. My error bars are too wide to say it is one.
+
 ## What this doesn't show
 
 - That he saw it at all. The position is right, but he wrote after the news was out and after he'd looked again.
-- That it wasn't two days. Then it's after Dawson. The newspaper and the two Sundays are against it, and I can't rule out school on a Sunday in wartime.
+- That it wasn't the 10th. That was colder still, and then he's after Dawson. He says the 8th in both accounts, and the first is from ten days later.
 - How fast it rose. No plate or report covers 29 October to 8 November. If it came up in its last few hours, he couldn't have seen it on either morning.
 
 Kanamori looked at that sky at five in the morning on the 9th and 10th and noticed nothing. On the 10th it was certainly there, so that doesn't count against the 9th.
 
-I read the Japanese myself, from the page images. I looked for anybody who had moved Takiyama's date, or pointed at these plates, in web searches in both languages and in the arXiv, and found nobody. I haven't seen Kanda's later work, Weaver (1944), the Harvard announcement cards, or Aidelman and others (2025), and any of them may have the plates.
+I read the Japanese myself, from the page images. I looked for anybody who had moved Takiyama's date, or pointed at these plates, in web searches in both languages and in the arXiv, and found nobody. Weaver (1944) and Pettit (1943) don't mention either. I haven't seen Kanda's later work, the Harvard announcement cards, or Aidelman and others (2025), and any of them may have the plates.
+
+**Corrected the same evening.** For about an hour this page said every date of his that can be checked comes right a day later, and that it was the 9th. I hadn't read Pettit yet. The 16th is right as he wrote it, and the newspaper I'd used proves nothing, because he only thinks it was the 13th's.
 
 ## Running it
 
