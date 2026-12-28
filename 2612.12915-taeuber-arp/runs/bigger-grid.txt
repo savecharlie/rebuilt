@@ -14,3 +14,9 @@ the side 5 sample was cut off by its time limit
 no PERFECT anywhere
 FINISHED
 Sat Dec 26 09:41:51 AM MST 2026
+
+Mon Dec 28 2026, 8:22 AM. 8 pieces, all of side 5, against side 4; then a random 20 minutes of side 6 against all of side 5:
+COMPLETE n=5 r=8 partitions=18581498484 special=1487417298 forms=3929455 solved=265416 late=0 tries=2 142049s
+['f48.txt', 'hexagons.txt'] distinct 74656 74686 only first 0 only second 30
+['hexagons.txt', 'h6.txt'] distinct 74686 64396 only first 10290 only second 0
+no PERFECT in either

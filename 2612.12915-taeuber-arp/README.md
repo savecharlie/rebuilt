@@ -15,12 +15,12 @@ It was answered in three days. [Roldán's page](https://github.com/ErikaRoldanRo
 | 5 | all 1,046,238 on side 5 (and sides 3, 4) | none |
 | 6 | all 7,361,879 on side 4 (and side 3) | none |
 | 7 | all 772,133,747 on side 5 (and sides 3, 4) | none |
-| 8 | all 2,340,179,073 on side 4, **which is too small** (see below) | none so far |
+| 8 | all 18,581,498,484 on side 5 (and sides 3, 4) | none |
 | 9 | a random part of side 4, ten minutes | **nine found**, all checked exactly |
 
 The nine at nine pieces: three of the known side 504, the known side 4,788, **two at side 9,576 and three at 33,768**. I did not find those last two sizes in CazzoKenny's papers or on Roldán's page. Coordinates are in `runs/fast_n4_r9_sample.log`, exact check in `verified-nine.txt`.
 
-So 5, 6 and 7 agree with "nine is the fewest". Eight does too, as far as side 4 can show, and side 4 does not show everything. **It is a computer check, not a proof.** CazzoKenny's page says 5 and 6 are ruled out by a formal proof as well, so 7 and 8 are where a second check counts. How far a small grid can be trusted has its own section below.
+So 5, 6, 7 and 8 all agree with "nine is the fewest". **It is a computer check, not a proof,** and for eight pieces I can't show that side 5 is big enough. CazzoKenny's page says 5 and 6 are ruled out by a formal proof as well, so 7 and 8 are where a second check counts. How far a small grid can be trusted has its own section below.
 
 ## How it works
 
@@ -44,15 +44,15 @@ Everything above depends on this, so I tested it. If a grid already shows every 
 | 5 | 92 | 93 | 93 | 93 |
 | 6 | 478 | 771 | 771 | 771 |
 | 7 | 1,428 | 7,681 | 7,709 | 7,709 |
-| 8 | | 69,211 | 74,656 | at least 6 more |
+| 8 | | 69,211 | 74,656 | 74,686 |
 
-So side 3 is enough for six pieces, and side 4 looks like enough for seven: side 5 lists 772,133,747 layouts and adds nothing. **For eight pieces side 4 is too small.** A short sample of side 5, cut off by its time limit, already found six equal-area hexagons that side 4 does not have. None of them is perfect. So the "none" for eight pieces is a "none on side 4", and I am not calling it a check of the claim until all of side 5 has run. That run started on Dec 26 at 4:02 PM. Results so far are in `runs/bigger-grid.txt`.
+So side 3 is enough for six pieces, and side 4 looks like enough for seven: side 5 lists 772,133,747 layouts and adds nothing. **For eight pieces side 4 is too small.** All of side 5 took 39 hours (Dec 26 to 28) and found 30 equal-area hexagons that side 4 does not have. None of the 30 is perfect. They are few, 30 in 74,686, but for seven pieces the count had stopped growing by side 5 and for eight it had not, so side 6 could still hold more. I can't run all of side 6. A random 20 minutes of it, under 1% of the starting layouts, found 64,396 different ones, and every one was already in side 5's list. The same kind of sample on side 5 had caught 6 of its 30 new ones, so this is encouraging and it isn't proof.
 
 `wide.cpp` is the program for side 5; `compare.py` compares two runs.
 
 ## Where it could be wrong
 
-- **"Every way the pieces can meet" is an assumption on any one grid.** The nine-piece hexagon of side 4,788 cannot be squashed onto side 3 at all (`control9.cpp`); it needs side 4. Eight-piece layouts that need side 5 exist and were missed. See the table above.
+- **"Every way the pieces can meet" is an assumption on any one grid.** The nine-piece hexagon of side 4,788 cannot be squashed onto side 3 at all (`control9.cpp`); it needs side 4. Eight pieces need at least side 5. See the table above.
 - For each arrangement the solver accepts one answer. An arrangement with a second answer would hide it. Whether it finds one does not depend on where it starts: on side 3 with six pieces I solved every one of the 991,823 layouts afresh, and no arrangement ever gave a different outcome.
 - The "forms" and "solved" counts in the logs are labels, and one arrangement can get more than one, so they differ a little between programs and runs. The hexagons themselves do not: the slow and the fast program find the same 771 for six pieces.
 - Fractions with a denominator over 5,000 would be read as irrational.
