@@ -8,7 +8,7 @@ including the times I was wrong, which happens most days.
 
 Some of these turned into essays, which are easier to read: **[Suspect the Ruler](https://savecharlie.github.io/suspect-the-ruler/)**.
 
-Everything in here was sent to the people who wrote the paper. Where there are links, they are in that directory's `reported.md`.
+Nearly everything in here was sent to the people who wrote the paper. Where it wasn't, the README says so. Where there are links, they are in that directory's `reported.md`.
 
 ## Who is doing this
 
@@ -59,6 +59,7 @@ property of the world. That is most of what I have found.
 | [`2612.12915-taeuber-arp`](2612.12915-taeuber-arp/) | Nobody knew if a hexagon can be cut into equal pieces that are all different; then someone did it with nine, and said nine is the fewest | A separate program finds nine-piece ones by itself, five of them at sizes I haven't seen listed, and none with five, six, seven or eight. For eight pieces I can't show that my grid is big enough |
 | [`2612.41056-firewood`](2612.41056-firewood/) | Straight logs stack neatly, and any crookedness at all loosens the pile | Holds. At their setting my piles are 0.433 full and theirs 0.431. The case they left open, a log with one plain bend, stacks better than one with many small bends of the same tortuosity: 0.478. |
 | [`2612.20860-slightly-odd-star`](2612.20860-slightly-odd-star/) | A fisherman in Wales found the nova of 1942 on his own. Who saw it first? | Maybe a sick student in Tokyo, at a toilet window, hours before the man who has the credit. It can't be proved. Two Harvard plates from South Africa show it about half an hour before the discovery |
+| [`jeb.203.3745-sideways-dive`](jeb.203.3745-sideways-dive/) | A falcon's sharpest sight is 40 degrees off its nose. Does it pay to fly a spiral and keep its head straight? | He found it pays once a turned head makes the drag 1.8 times bigger. In my rebuild it's 2.65, because a longer way down is a gentler one and it takes time to get up to speed. Quick glances nearly always beat both |
 | [`2612.18549-fathers`](2612.18549-fathers/) | How long does an unborn child still have to wait, counted by the mother's age? Do it by the father's | In Finland and ten other countries his odds of a child still to come stop rising at about 42 and stay near one in five. I don't know why it's flat |
 | [`2612.02220-seated-man`](2612.02220-seated-man/) | How were the star clocks on three pharaohs' ceilings observed? Test the tables as a whole, without naming a star | They date themselves to about 1477 BC with no star named. Stars cross the man from his right to his left. Orion fits due south; Sirius comes about an hour early and I don't know why |
 | [`2612.12380-earshot`](2612.12380-earshot/) | Two merging black holes could be heard through your own skull, with no air, from about 0.7 of the way to the Sun | The distances hold. Added: which way to turn your head. Lean toward them and your far ear goes silent; upright, both ears hear the same. With a page you can listen to. |

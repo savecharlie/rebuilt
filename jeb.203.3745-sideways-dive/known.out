@@ -1,0 +1,6 @@
+fitted p = 0.598
+printed top speeds at 15,30,45,90: 43 67 83 101;  mine: [43.5, 66.9, 82.8, 100.5]
+mass 0.5: printed 89, mine 89.5
+mass 2.0: printed 112, mine 112.8
+15 deg to 95% top speed: printed 38 s and 322 m down; mine 35.6 s and 301 m
+90 deg to 95% top speed: printed 16 s and 1140 m down; mine 17.2 s and 1186 m
