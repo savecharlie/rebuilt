@@ -1,0 +1,37 @@
+throws of 40 m or more. tilt habit: + leans the lift to the turn side
+moment      habit  reach 40 m  on turn side  median aside (m)   5% to 95%
+Potts       -15      69%         75%          +5.6        -15 to +20
+Potts        +0      63%         91%          +9.7        -3 to +23
+Potts       +15      52%         96%         +10.9        +1 to +22
+Hummel      -15      32%         86%          +6.1        -3 to +16
+Hummel       +0      30%         94%          +8.5        -1 to +18
+Hummel      +15      27%         96%         +10.0        +1 to +19
+Stilley     -15      45%         85%          +6.0        -4 to +15
+Stilley      +0      40%         93%          +8.2        -1 to +18
+Stilley     +15      35%         96%          +9.8        +1 to +20
+positive    -15      65%          0%         -20.9        -34 to -9
+positive     +0      69%          4%         -17.7        -32 to -2
+positive    +15      72%         29%          -7.7        -25 to +18
+flat disc   -15      65%          1%         -20.8        -36 to -7
+flat disc    +0      67%         12%         -14.4        -29 to +9
+flat disc   +15      69%         46%          -1.3        -20 to +27
+
+the habit stays put in space while the spin is reversed: median landing anticlockwise minus clockwise, halved (m)
+Potts      habit -15:   +8.2, five each says turn  99%  habit +0:   +9.5, five each says turn 100%  habit +15:   +8.1, five each says turn 100%
+Hummel     habit -15:   +8.2, five each says turn 100%  habit +0:   +8.3, five each says turn 100%  habit +15:   +8.1, five each says turn 100%
+Stilley    habit -15:   +7.9, five each says turn 100%  habit +0:   +8.2, five each says turn 100%  habit +15:   +8.0, five each says turn 100%
+positive   habit -15:  -14.3, five each says turn   0%  habit +0:  -18.1, five each says turn   0%  habit +15:  -14.7, five each says turn   0%
+flat disc  habit -15:  -10.8, five each says turn   1%  habit +0:  -14.6, five each says turn   0%  habit +15:  -11.3, five each says turn   1%
+
+median metres to the turn side, throws of 40 m or more. rows: slope per radian; columns: angle where the moment is zero
+              -4       0       2       4       6       9      12
+ 0.06      -17.3   -12.9    -5.7    +5.2   +12.7   +13.5   +12.5
+ 0.13      -16.7   -14.2    -5.1    +7.0    +9.5    +9.6    +9.7
+ 0.25      -14.4   -14.9    -4.1    +4.7    +7.3    +8.2    +8.7
+ 0.43      -12.0   -14.8    -4.2    +3.7    +6.8    +8.4    +8.1
+
+naan beats baguette at 38 deg; slope down, balance angle across: -4 0 2 3 4 6 9 12
+0.06       3%     3%     8%     9%    10%     9%    17%    32%
+0.13       8%     6%    23%    30%    30%    45%    58%    53%
+0.25      15%    10%    34%    41%    48%    51%    69%    75%
+0.43      11%     9%    27%    37%    46%    60%    57%    64%
