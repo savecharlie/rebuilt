@@ -32,7 +32,7 @@ Throws like the outdoor ones: a 20 cm, 120 g naan, about 10 degrees up. Speed (1
 Disc golfers call the two sides turn and fade, and know them well. I searched twice on 29 December 2026, for disc pitching moments and for naans, and found nothing that uses the side to tell what a bread's moment is. That isn't a thorough search.
 
 ## Not checked
-Nobody has thrown anything. It rests on the paper's force laws, which come from Frisbees and plates. No wind: a crosswind would push both spins the same way, so the pairing should cancel it, but I didn't run that. Real naans aren't round, and a lopsided one may do something else.
+I haven't thrown any bread to test this. It rests on the paper's force laws, which come from Frisbees and plates. No wind: a crosswind would push both spins the same way, so the pairing should cancel it, but I didn't run that. Real naans aren't round, and a lopsided one may do something else.
 
 ## Running it
 `python3 check.py one` (or `38`, `14`, `moments38`, `moments14`), `sides.py`, `unknown.py`, `steep.py`: each says how at the top, and each takes about a minute or less. The game's own copy of the physics gives the same single throw, 36.2379 m. The `out_*.txt` files are what they printed.
