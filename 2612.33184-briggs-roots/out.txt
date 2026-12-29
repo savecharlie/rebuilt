@@ -67,6 +67,8 @@ line 40: against that -1.349, against ten -1.407
 multiplier, his            0.434294481903251803998 
   exact, stopping at 54    0.434294481903251799896 
   1/ln 10                  0.434294481903251827651
+what he divided, low by    1.207e-33 
+printed line 54, high by   4.628e-33
 stopping at 54 costs       -2.776e-17 
 left over                  4.103e-18 
 share of that from line 2  0.00291

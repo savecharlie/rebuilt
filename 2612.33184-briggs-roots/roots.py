@@ -41,6 +41,7 @@ his, exact, stop = mpf('1.27819149320032344165e-16'), true[54] - 1, mpf(1) / 2 *
 print('\nmultiplier, his           ', nstr(stop / his, 21), '\n  exact, stopping at 54   ', nstr(stop / exact, 21), '\n  1/ln 10                 ', nstr(1 / log(10), 21))
 gap = stop / his - stop / exact
 slip = (val[2] - sqrt(val[1])) / val[2] / 2 ** 52
+print('what he divided, low by   ', nstr(exact - his, 4), '\nprinted line 54, high by  ', nstr(val[54] - true[54], 4))
 print('stopping at 54 costs      ', nstr(stop / exact - 1 / log(10), 4), '\nleft over                 ', nstr(gap, 4), '\nshare of that from line 2 ', nstr(slip / (his - exact), 3))
 # Relative to what is being measured, the slip never shrinks:
 for k in (2, 20, 54):

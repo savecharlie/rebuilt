@@ -12,7 +12,7 @@ In 1624 Henry Briggs printed 54 successive square roots of ten, done by hand to 
 | exact, stopping at 54 | 0.4342944819032517998... | 0.434294481903251799896 |
 | cost of stopping at 54 | -2.776e-17 | -2.776e-17 |
 | his total error | -2.365e-17 | -2.365e-17 |
-| what's left over | 4e-18, "from the rounding of the numbers Briggs divided" | 4.103e-18, all of it in his line 54, which is low by 1.2e-34 |
+| what's left over | 4e-18, "from the rounding of the numbers Briggs divided" | 4.103e-18, all of it in the last figures of what he divided, 1.27819149320032344165e-16, which is low by 1.2e-33 |
 
 So the paper's account holds.
 
@@ -34,6 +34,7 @@ No. It's 0.3% of what's left over.
 But it doesn't fade next to what he's measuring. Each root halves the slip and halves the excess over one, so from about line 10 on their ratio stays at 2.75e-20. It leaves the table because he stops at 32 places. `roots.py` prints the ratio at lines 2, 20 and 54.
 
 ## What I had wrong on the way
+- Until the afternoon of 29 December 2026 this page said "his line 54, which is low by 1.2e-34". The amount was ten times too small, and it is the longer figure he gives in the text that is low. The printed line 54 is rounded, and is 4.6e-33 high.
 - I guessed that the slip was the leftover 4e-18. It's far too small.
 - I first wrote that the slip "fades". See above.
 - I read the 3 near the end of line 5 as a 2, in the first scan, and for some minutes believed somebody had corrected it. In [a second copy](https://archive.org/details/bub_gb_L88WAAAAQAAJ) it's a plain 3, and line 6 follows from a 3.
