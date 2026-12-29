@@ -24,6 +24,8 @@ So the paper's account holds.
 
 It's the exact root, to all 26 places he gives, of a number 1 too small in the 19th place. A 9 read as an 8, or a subtraction out by one. I can't tell which.
 
+From line 2 down, then, he has a sound table of the roots of 9.99999999999999999937, which is line 2 to the fourth power. Against that number his line 10 is out by one unit in its last figure. Against ten it's out by 619,000.
+
 Line 5 has another of the same kind: 1 too big in the 27th place. He carried it on into line 6. The other 52 lines are within about five units of their last figure, going by the line above.
 
 ## Did the slip reach the answer?

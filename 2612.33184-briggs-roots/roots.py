@@ -32,6 +32,10 @@ assert (b1 - D('1e-19')).sqrt().quantize(D('1e-26')) == b2        # the exact ro
 b4, b5 = (D(rows[k][0] + '.' + rows[k][1:]) for k in (4, 5))
 assert b4.sqrt().quantize(D('1e-28')) == b5 - D('1e-27')            # and line 5 is 1 too big in the 27th
 
+# From line 2 down it is a table for this number, not for ten:
+other = mpf(str(b2 ** 4)); print('\nline 2 to the 4th', nstr(other, 24))
+for k in (3, 10, 20, 40): print(f'line {k:2d}: against that {nstr((val[k] - other ** (mpf(1) / 2 ** k)) / unit[k], 4)}, against ten {nstr((val[k] - true[k]) / unit[k], 4)}')
+
 # The multiplier at the end (p. 11): 2^-54 over what is left of line 54, with the extra figures he gives in the text.
 his, exact, stop = mpf('1.27819149320032344165e-16'), true[54] - 1, mpf(1) / 2 ** 54
 print('\nmultiplier, his           ', nstr(stop / his, 21), '\n  exact, stopping at 54   ', nstr(stop / exact, 21), '\n  1/ln 10                 ', nstr(1 / log(10), 21))
