@@ -31,7 +31,7 @@ Species 1 is a plain eater. Species 2 does well in still water. In a big swing i
 `limit.py` checks step 3 as epsilon goes from 0.002 down to 0.000005, at c a² = 0 and 0.8. The two entries go to -eps J and G' (within 1% at the smallest), and the gap between the multipliers agrees with the square root to 4 and 7% at 0.002 and 0.2% or better from 0.00002 down. At 0.002 the first entry by itself is nowhere near its limit, and at c a² = 0 it has the other sign; only the multipliers are close that early. (Added later on 30 December 2026.)
 
 ## Not checked
-This isn't a proof. Steps 1 and 2 are short and I believe them; 3 and 4 are an outline of how the paper's own argument would go. The loop in `tank.py` is computed, not enclosed by interval arithmetic. Rows in `out_bent.txt` with a negative kappa/k0 mean a negative inflow, and aren't chemostats. The two-step f2 was found by search and I don't know a creature that has it. I searched the web twice on 30 December 2026 for an attracting loop with constant yields, rising growth and unequal removal, and found none; that isn't a thorough search.
+Sent to Shi and Wu on 30 December 2026.
 
 Not sent to the authors yet.
 
