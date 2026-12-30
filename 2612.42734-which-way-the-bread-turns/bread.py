@@ -24,11 +24,13 @@ def deriv(b, v, e, L):
     M = M - .5*RHO*CR*b['Af']*(b['l']/2)**3*on*om - (Le/TAU)*e
     return v, a, np.cross(om, e), M
 
-def fly(b, v0, el, az, pitch, rate, spin, bank=0., rng=None, dt=DT, tmax=12.):
-    """Everything in SI and radians. Returns distance along the line, distance to the left, and time in the air."""
+def fly(b, v0, el, az, pitch, rate, spin, bank=0., rng=None, dt=DT, tmax=12., wind=None):
+    """Everything in SI and radians. Returns distance along the line, distance to the left, and time in the air.
+    wind = (along x, to the left) in m/s, steady: solved riding along with the air, then carried back to the ground."""
     n = len(v0); O = np.zeros(n); el, az, pitch, rate, spin, bank = [np.broadcast_to(np.asarray(k, float), n) for k in (el, az, pitch, rate, spin, bank)]
     f = np.c_[np.cos(az), np.sin(az), O]; left = np.c_[-np.sin(az), np.cos(az), O]; up = np.c_[O, O, O+1]
     v = v0[:, None]*(np.cos(el)[:, None]*f + np.sin(el)[:, None]*up)
+    if wind is not None: v = v - np.array([wind[0], wind[1], 0.])
     nose = np.cos(pitch)[:, None]*f + np.sin(pitch)[:, None]*up
     top = np.cross(nose, left)
     e = nose if b['sg'] > 0 else np.cos(bank)[:, None]*top + np.sin(bank)[:, None]*left     # bank > 0: the lift leans left
@@ -48,6 +50,7 @@ def fly(b, v0, el, az, pitch, rate, spin, bank=0., rng=None, dt=DT, tmax=12.):
             fr = (x[hit, 2]/(x[hit, 2] - N[0][hit, 2]))[:, None]; p = x[hit] + fr*(N[0][hit] - x[hit])
             out[live[hit]] = np.c_[p[:, :2], t - dt + fr[:, 0]*dt]
         k = ~hit; x, v, e, L = [a[k] for a in N]; live = live[k]
+    if wind is not None: out[:, :2] += out[:, 2:]*np.array([wind[0], wind[1]])
     return out
 
 def throws(b, n, rng, v=25., sv=3., el=14., sel=8., saz=6., k=.65, fs=7., spin_sign=-1, sbank=0., bank0=0., flutter=True):
