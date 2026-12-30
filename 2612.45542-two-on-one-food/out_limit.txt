@@ -1,0 +1,10 @@
+c a^2 0, eps 0.002: first entry over -eps J -2.493, second over G' +1.019; half the gap between the multipliers 6.903e-05, outline 6.635e-05
+c a^2 0, eps 0.0005: first entry over -eps J +0.141, second over G' +1.005; half the gap between the multipliers 3.350e-05, outline 3.317e-05
+c a^2 0, eps 0.0001: first entry over -eps J +0.829, second over G' +1.001; half the gap between the multipliers 1.486e-05, outline 1.483e-05
+c a^2 0, eps 2e-05: first entry over -eps J +0.966, second over G' +1.000; half the gap between the multipliers 6.637e-06, outline 6.632e-06
+c a^2 0, eps 5e-06: first entry over -eps J +0.992, second over G' +1.000; half the gap between the multipliers 3.318e-06, outline 3.316e-06
+c a^2 0.8, eps 0.002: first entry over -eps J +5.214, second over G' +1.261; half the gap between the multipliers 1.415e-05i, outline 1.327e-05i
+c a^2 0.8, eps 0.0005: first entry over -eps J +1.883, second over G' +1.065; half the gap between the multipliers 6.766e-06i, outline 6.634e-06i
+c a^2 0.8, eps 0.0001: first entry over -eps J +1.168, second over G' +1.013; half the gap between the multipliers 2.980e-06i, outline 2.966e-06i
+c a^2 0.8, eps 2e-05: first entry over -eps J +1.034, second over G' +1.003; half the gap between the multipliers 1.329e-06i, outline 1.327e-06i
+c a^2 0.8, eps 5e-06: first entry over -eps J +1.008, second over G' +1.001; half the gap between the multipliers 6.637e-07i, outline 6.633e-07i
