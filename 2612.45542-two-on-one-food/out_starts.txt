@@ -1,0 +1,31 @@
+S 0.75, push 0.0, share of 2 0.02: both   both    S 0.8056-1.1817 | 0.8053-1.1869   least of each 0.8158 0.0015
+S 0.75, push 0.0, share of 2 0.05: both   both    S 0.8056-1.1869 | 0.8053-1.1869   least of each 0.8155 0.0015
+S 0.75, push 0.0, share of 2 0.10: both   both    S 0.8057-1.1851 | 0.8053-1.1869   least of each 0.8157 0.0015
+S 0.75, push 0.0, share of 2 0.20: both   both    S 0.8054-1.1860 | 0.8053-1.1869   least of each 0.8155 0.0015
+S 0.75, push 0.0, share of 2 0.50: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 0.75, push 0.3, share of 2 0.02: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 0.75, push 0.3, share of 2 0.05: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 0.75, push 0.3, share of 2 0.10: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 0.75, push 0.3, share of 2 0.20: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 0.75, push 0.3, share of 2 0.50: both   both    S 0.8054-1.1860 | 0.8053-1.1869   least of each 0.8155 0.0015
+S 1.00, push 0.0, share of 2 0.02: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.0, share of 2 0.05: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.0, share of 2 0.10: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.0, share of 2 0.20: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.0, share of 2 0.50: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.3, share of 2 0.02: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.3, share of 2 0.05: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.00, push 0.3, share of 2 0.10: both   both    S 0.8056-1.1816 | 0.8053-1.1869   least of each 0.8159 0.0015
+S 1.00, push 0.3, share of 2 0.20: both   both    S 0.8056-1.1818 | 0.8053-1.1869   least of each 0.8159 0.0015
+S 1.00, push 0.3, share of 2 0.50: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.0, share of 2 0.02: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.0, share of 2 0.05: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.0, share of 2 0.10: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.0, share of 2 0.20: both   both    S 0.8058-1.1818 | 0.8053-1.1869   least of each 0.8159 0.0015
+S 1.30, push 0.0, share of 2 0.50: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.3, share of 2 0.02: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.3, share of 2 0.05: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.3, share of 2 0.10: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.3, share of 2 0.20: only 2 only 2  S 0.9574-0.9574 | 0.9574-0.9574   least of each 0.0000 1.0004
+S 1.30, push 0.3, share of 2 0.50: both   both    S 0.8058-1.1818 | 0.8053-1.1868   least of each 0.8159 0.0015
+9 of 30 starts keep both
