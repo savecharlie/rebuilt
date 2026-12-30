@@ -18,3 +18,7 @@ product of the multipliers minus 1, measured from the return map and worked out 
   c a^2 0.7: -3.975e-07  -3.974e-07
   c a^2 0.8: -2.456e-07  -2.457e-07
   c a^2 0.9: -9.409e-08  -9.405e-08
+the window by hand is 2/3 < c a^2 < 1: where the average of g stops rising with the swing, and where J changes sign
+  a 0.05: 0.6667 to 1.0000
+  a 0.1: 0.6667 to 1.0000
+  a 0.2: 0.6667 to 1.0002

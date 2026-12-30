@@ -55,3 +55,8 @@ if __name__ == '__main__':
             c = ca/a**2; r = solve(a, eta, c, .002); e, k, mu, al, be, *_ = r['p']
             s = solve_ivp(lambda t, y: field(y[:3], *r['p']) + [-e*(k + al*np.exp(y[1]) + e*be*eta*(1 + 2*y[0] - 4*c*y[0]**3)*np.exp(y[2]))], (0, r['tau']), [0, r['vp'], 0, 0], **K)
             print(f"  c a^2 {ca:.1f}: {np.prod(r['mult']).real - 1:+.3e}  {np.expm1(s.y[3, -1]):+.3e}", flush=True)
+    if sys.argv[1] == 'bent':
+        print('the window by hand is 2/3 < c a^2 < 1: where the average of g stops rising with the swing, and where J changes sign')
+        for a in (.05, .1, .2):
+            slope = lambda ca: ready(a*1.002, .1, ca/a**2)[2] - ready(a*.998, .1, ca/a**2)[2]
+            print(f'  a {a}: {brentq(slope, .4, .9, xtol=1e-5):.4f} to {brentq(lambda ca: ready(a, .1, ca/a**2)[4]*1e9, .7, 1.3, xtol=1e-4):.4f}', flush=True)
